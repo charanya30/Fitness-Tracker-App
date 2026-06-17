@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fitness Tracker App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Fitness Tracker</h1>
+    </header>
+
+    <main class="container">
+      <section class="left">
+        <form id="entry-form">
+          <h2>Log Activity</h2>
+          <label>Date
+            <input type="date" id="date" required>
+          </label>
+          <label>Type
+            <select id="type">
+              <option value="Walk">Walk</option>
+              <option value="Run">Run</option>
+              <option value="Workout">Workout</option>
+              <option value="Cycling">Cycling</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Duration (min)
+            <input type="number" id="duration" min="0">
+          </label>
+          <label>Steps
+            <input type="number" id="steps" min="0">
+          </label>
+          <label>Calories
+            <input type="number" id="calories" min="0">
+          </label>
+          <label>Notes
+            <input type="text" id="notes">
+          </label>
+          <div class="form-actions">
+            <button type="submit">Add Entry</button>
+            <button type="button" id="clear-data">Clear All</button>
+          </div>
+        </form>
+
+        <section class="entries">
+          <h2>Entries</h2>
+          <table id="entries-table">
+            <thead>
+              <tr><th>Date</th><th>Type</th><th>Duration</th><th>Steps</th><th>Calories</th><th>Notes</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="right">
+        <div class="summary-cards">
+          <div class="card"><strong id="today-steps">0</strong><span>Steps (today)</span></div>
+          <div class="card"><strong id="today-calories">0</strong><span>Calories (today)</span></div>
+          <div class="card"><strong id="total-activities">0</strong><span>Total Activities</span></div>
+        </div>
+
+        <div class="chart-wrap">
+          <h2>Last 7 Days - Steps</h2>
+          <canvas id="stepsChart" height="160"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Data stored locally in your browser (localStorage).</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
